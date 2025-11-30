@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramos & Soler | Asesoría Legal Estratégica</title>
+    <meta name="description" content="Estudio jurídico boutique con 25 años de trayectoria. Especialistas en soluciones legales personalizadas y efectivas.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bordo: #8B2635;
+            --bordo-oscuro: #6B1B28;
+            --beige: #E8DCC4;
+            --beige-oscuro: #D4C4A8;
+            --crema: #FAF7F2;
+            --negro: #1C1C1C;
+            --gris: #757575;
+            --blanco: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--negro);
+            line-height: 1.6;
+            font-weight: 400;
+            overflow-x: hidden;
+            background: var(--crema);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Libre Baskerville', serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background: var(--blanco);
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            border-bottom-color: transparent;
+        }
+
+        .nav-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.8rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            background: var(--bordo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 0 0.5rem;
+        }
+
+        .brand-text h1 {
+            font-size: 1.3rem;
+            color: var(--negro);
+            margin-bottom: 0.2rem;
+            white-space: nowrap;
+        }
+
+        .brand-tagline {
+            font-size: 0.7rem;
+            color: var(--gris);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--negro);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--bordo);
+        }
+
+        .nav-btn {
+            background: var(--bordo);
+            color: var(--blanco) !important;
+            padding: 0.9rem 2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--bordo-oscuro);
+            color: var(--blanco) !important;
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: var(--negro);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* HERO */
+        .hero {
+            margin-top: 0;
+            padding-top: 10rem;
+            padding-bottom: 6rem;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            background: var(--crema);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=80') center/cover;
+            filter: grayscale(100%);
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        .hero-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content .badge {
+            display: inline-block;
+            background: var(--beige);
+            color: var(--bordo);
+            padding: 0.6rem 1.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .hero-content .badge::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 100%;
+            background: var(--bordo);
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            color: var(--negro);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-content .highlight {
+            color: var(--bordo);
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--gris);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--bordo);
+            color: var(--blanco);
+            border-color: var(--bordo);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--bordo-oscuro);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            left: 0;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(139, 38, 53, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--bordo);
+            border-color: var(--bordo);
+        }
+
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--beige);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn-outline:hover::before {
+            left: 0;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--beige-oscuro);
+        }
+
+        .hero-image {
+            position: relative;
+            height: 550px;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            background: var(--beige);
+            z-index: 0;
+        }
+
+        .hero-image img {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            z-index: 1;
+        }
+
+        /* STATS */
+        .stats {
+            padding: 5rem 2rem;
+            background: var(--blanco);
+        }
+
+        .stats-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-right: 2px solid var(--beige);
+        }
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+        .stat-value {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--bordo);
+            font-family: 'Libre Baskerville', serif;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gris);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* INTRO */
+        .intro {
+            padding: 7rem 2rem;
+            background: var(--crema);
+            position: relative;
+        }
+
+        .intro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600&q=80') center/cover;
+            filter: grayscale(100%);
+            opacity: 0.06;
+            z-index: 0;
+        }
+
+        .intro-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro-label {
+            display: inline-block;
+            background: var(--beige);
+            color: var(--bordo);
+            padding: 0.6rem 1.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            border-left: 3px solid var(--bordo);
+        }
+
+        .intro h2 {
+            font-size: 3.5rem;
+            color: var(--negro);
+            margin-bottom: 2rem;
+        }
+
+        .intro-text {
+            font-size: 1.15rem;
+            color: var(--gris);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        /* SERVICES */
+        .services {
+            padding: 7rem 2rem;
+            background: var(--blanco);
+        }
+
+        .services-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .services-header {
+            max-width: 800px;
+            margin: 0 auto 5rem;
+            text-align: center;
+        }
+
+        .services-header h2 {
+            font-size: 3.5rem;
+            color: var(--negro);
+            margin-bottom: 1.5rem;
+        }
+
+        .services-list {
+            display: grid;
+            gap: 0;
+        }
+
+        .service-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            border-bottom: 1px solid #E0E0E0;
+            transition: all 0.4s ease;
+            background: var(--blanco);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .service-row:hover {
+            background: var(--beige);
+            border-bottom-color: var(--beige-oscuro);
+            box-shadow: 0 10px 30px rgba(139, 38, 53, 0.15);
+            transform: translateX(8px);
+        }
+
+        .service-number {
+            padding: 3rem 2rem;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--beige-oscuro);
+            font-family: 'Libre Baskerville', serif;
+            text-align: center;
+        }
+
+        .service-content {
+            padding: 3rem 4rem 3rem 2rem;
+            border-left: 1px solid #E0E0E0;
+        }
+
+        .service-row:hover .service-number {
+            color: var(--bordo);
+        }
+
+        .service-content h3 {
+            font-size: 1.8rem;
+            color: var(--negro);
+            margin-bottom: 1rem;
+        }
+
+        .service-content p {
+            font-size: 1.05rem;
+            color: var(--gris);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-link {
+            color: var(--bordo);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: gap 0.3s ease;
+        }
+
+        .service-link:hover {
+            gap: 1.3rem;
+        }
+
+        /* TEAM */
+        .team {
+            padding: 7rem 2rem;
+            background: var(--crema);
+        }
+
+        .team-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .team-header {
+            max-width: 800px;
+            margin: 0 auto 5rem;
+            text-align: center;
+        }
+
+        .team-header h2 {
+            font-size: 3.5rem;
+            color: var(--negro);
+            margin-bottom: 1.5rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .member {
+            background: var(--blanco);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 12px 12px 0 var(--beige);
+        }
+
+        .member:hover {
+            transform: translateY(-10px);
+            box-shadow: 12px 22px 0 var(--beige-oscuro);
+        }
+
+        .member-photo {
+            position: relative;
+            height: 420px;
+            overflow: hidden;
+        }
+
+        .member-photo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(139, 38, 53, 0.7) 0%, rgba(232, 220, 196, 0.3) 50%, transparent 100%);
+            z-index: 1;
+            transition: background 0.8s ease;
+        }
+
+        .member:hover .member-photo::before {
+            background: linear-gradient(to top, rgba(139, 38, 53, 0.85) 0%, rgba(232, 220, 196, 0.5) 100%);
+        }
+
+        .member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: transform 0.8s ease;
+        }
+
+        .member:hover .member-photo img {
+            transform: scale(1.05);
+        }
+
+        .member-details {
+            padding: 2.5rem;
+        }
+
+        .member-details h3 {
+            font-size: 1.5rem;
+            color: var(--negro);
+            margin-bottom: 0.5rem;
+        }
+
+        .member-title {
+            color: var(--bordo);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--beige);
+        }
+
+        .member-bio {
+            color: var(--gris);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            padding: 7rem 2rem;
+            background: var(--bordo);
+            position: relative;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1600&q=80') center/cover;
+            filter: grayscale(100%);
+            opacity: 0.05;
+        }
+
+        .testimonials-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonials-header {
+            max-width: 800px;
+            margin: 0 auto 5rem;
+            text-align: center;
+            color: var(--blanco);
+        }
+
+        .testimonials-header h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonials-slider {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .testimonial-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .testimonial-box:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: var(--beige);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-quote {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--blanco);
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonial-company {
+            color: var(--beige);
+            font-size: 0.9rem;
+        }
+
+        /* CONTACT */
+        .contact {
+            padding: 7rem 2rem;
+            background: var(--crema);
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1436450412740-6b988f486c6b?w=1600&q=80') center/cover;
+            filter: grayscale(100%);
+            opacity: 0.06;
+            z-index: 0;
+        }
+
+        .contact-layout {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info h2 {
+            font-size: 3.5rem;
+            color: var(--negro);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-description {
+            font-size: 1.1rem;
+            color: var(--gris);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .contact-methods {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .contact-box {
+            background: var(--blanco);
+            padding: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            box-shadow: 0 5px 20px rgba(232, 220, 196, 0.4);
+            transition: all 0.4s ease;
+        }
+
+        .contact-box:hover {
+            box-shadow: 0 10px 30px rgba(139, 38, 53, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon-box {
+            width: 60px;
+            height: 60px;
+            background: var(--bordo);
+            color: var(--blanco);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--bordo);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-text p {
+            color: var(--negro);
+            font-size: 1rem;
+        }
+
+        .contact-text a {
+            color: var(--negro);
+            transition: color 0.3s ease;
+        }
+
+        .contact-text a:hover {
+            color: var(--bordo);
+        }
+
+        .contact-form {
+            background: var(--blanco);
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-form h3 {
+            font-size: 2rem;
+            color: var(--negro);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.3rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--negro);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #E0E0E0;
+            background: var(--blanco);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--bordo);
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--bordo);
+            color: var(--blanco);
+            padding: 1.3rem 2rem;
+            border: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .form-submit:hover {
+            background: var(--bordo-oscuro);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(139, 38, 53, 0.3);
+        }
+
+        /* MAP */
+        .map {
+            height: 500px;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(100%);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--negro);
+            color: var(--blanco);
+            padding: 5rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .footer-about h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            width: 45px;
+            height: 45px;
+            background: var(--bordo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 0 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .footer-about .tagline {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--bordo);
+            border-color: var(--bordo);
+            color: var(--blanco);
+        }
+
+        .footer-section h4 {
+            font-size: 0.95rem;
+            color: var(--bordo);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--blanco);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-contact i {
+            color: var(--bordo);
+            width: 20px;
+        }
+
+        .footer-contact a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: var(--blanco);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* WHATSAPP */
+        .whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: var(--blanco);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+            transition: all 0.3s ease;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .whatsapp.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.15);
+        }
+
+        .whatsapp::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #25D366;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .nav-wrapper {
+                padding: 1.8rem 2rem;
+                justify-content: center;
+                position: relative;
+            }
+
+            .brand {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 1002;
+            }
+
+            .hamburger {
+                display: block;
+                position: absolute;
+                right: 2rem;
+                z-index: 1002;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background: var(--blanco);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2rem;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+                padding: 2rem;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-image {
+                height: 400px;
+            }
+
+            .services-list {
+                gap: 2rem;
+            }
+
+            .service-row {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .service-content {
+                border-left: none;
+                border-top: 1px solid #E0E0E0;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .member-details {
+                text-align: center;
+            }
+
+            .testimonials-slider {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-box {
+                text-align: center;
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                text-align: center;
+            }
+
+            .contact-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .contact-box {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-about h3 {
+                justify-content: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .footer-contact p {
+                justify-content: center;
+            }
+
+            .footer-section a:hover {
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-wrapper {
+                padding: 2rem 1.5rem;
+            }
+
+            .brand-text h1 {
+                font-size: 1.1rem;
+            }
+
+            .hero {
+                padding: 9rem 2rem 4rem;
+            }
+
+            .hero-content h1 {
+                font-size: 3.2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .stat {
+                border-right: none;
+                border-bottom: 2px solid var(--beige);
+                padding-bottom: 2rem;
+            }
+
+            .stat:nth-last-child(-n+2) {
+                border-bottom: none;
+            }
+
+            .intro h2,
+            .services-header h2,
+            .team-header h2,
+            .testimonials-header h2,
+            .contact-info h2 {
+                font-size: 2.8rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 2.5rem 2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .brand-text h1 {
+                font-size: 1rem;
+            }
+
+            .brand-tagline {
+                font-size: 0.65rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-value {
+                font-size: 3.5rem;
+            }
+
+            .intro h2,
+            .services-header h2,
+            .team-header h2,
+            .testimonials-header h2,
+            .contact-info h2 {
+                font-size: 2.3rem;
+            }
+
+            .service-content {
+                padding: 2rem 1.5rem;
+                text-align: center;
+            }
+
+            .service-link {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-wrapper {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .brand-logo {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+
+            .brand-text h1 {
+                font-size: 1.1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .intro h2,
+            .services-header h2,
+            .team-header h2,
+            .testimonials-header h2,
+            .contact-info h2 {
+                font-size: 2rem;
+            }
+
+            .whatsapp {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .testimonial-box,
+            .contact-box {
+                padding: 2rem 1.5rem;
+            }
+
+            .contact-form {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-wrapper">
+            <div class="brand">
+                <div class="brand-logo">R&S</div>
+                <div class="brand-text">
+                    <h1>Ramos & Soler</h1>
+                    <p class="brand-tagline">Estudio Jurídico</p>
+                </div>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#equipo">Equipo</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#contacto" class="nav-btn">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <span class="badge">Desde 1997</span>
+                <h1>Asesoría Legal <span class="highlight">Estratégica</span> y Personalizada</h1>
+                <p>25 años brindando soluciones jurídicas integrales con un enfoque centrado en resultados concretos y relaciones de confianza duraderas.</p>
+                <div class="hero-actions">
+                    <a href="#contacto" class="btn btn-primary">Primera Consulta Gratis</a>
+                    <a href="#servicios" class="btn btn-outline">Ver Servicios</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80" alt="Estudio Jurídico">
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat">
+                <div class="stat-value">25+</div>
+                <div class="stat-label">Años de Trayectoria</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">2800+</div>
+                <div class="stat-label">Casos Resueltos</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">95%</div>
+                <div class="stat-label">Satisfacción del Cliente</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Abogados Especialistas</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro" id="nosotros">
+        <div class="intro-wrapper">
+            <span class="intro-label">Nuestra Filosofía</span>
+            <h2>Compromiso con la Excelencia Legal</h2>
+            <p class="intro-text">En Ramos & Soler creemos que cada cliente merece atención personalizada y estrategias legales diseñadas específicamente para sus necesidades. No ofrecemos fórmulas genéricas, sino soluciones adaptadas a cada situación particular.</p>
+            <p class="intro-text">Nuestro equipo multidisciplinario trabaja de forma coordinada para brindar un servicio integral, desde la prevención hasta la representación judicial, siempre con el objetivo de proteger sus derechos e intereses de la manera más efectiva posible.</p>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="servicios">
+        <div class="services-wrapper">
+            <div class="services-header">
+                <span class="intro-label">Áreas de Práctica</span>
+                <h2>Servicios Legales Especializados</h2>
+            </div>
+            
+            <div class="services-list">
+                <div class="service-row">
+                    <div class="service-number">01</div>
+                    <div class="service-content">
+                        <h3>Derecho Corporativo y Comercial</h3>
+                        <p>Asesoramiento integral a empresas en constitución, contratos, operaciones comerciales, fusiones, adquisiciones y cumplimiento normativo para el desarrollo sostenible de su negocio.</p>
+                        <a href="#contacto" class="service-link">Consultar Ahora <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-number">02</div>
+                    <div class="service-content">
+                        <h3>Derecho Civil y Sucesiones</h3>
+                        <p>Representación en juicios civiles, contratos, responsabilidad civil, derecho sucesorio, testamentos y partición de herencias con enfoque estratégico y humano.</p>
+                        <a href="#contacto" class="service-link">Consultar Ahora <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-number">03</div>
+                    <div class="service-content">
+                        <h3>Derecho Laboral</h3>
+                        <p>Defensa de trabajadores y asesoramiento a empleadores en despidos, indemnizaciones, ART, mobbing y cumplimiento de normativa laboral vigente.</p>
+                        <a href="#contacto" class="service-link">Consultar Ahora <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-row">
+                    <div class="service-number">04</div>
+                    <div class="service-content">
+                        <h3>Derecho Penal</h3>
+                        <p>Defensa penal estratégica en todas las instancias, protección de garantías constitucionales y representación en investigaciones penales complejas.</p>
+                        <a href="#contacto" class="service-link">Consultar Ahora <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="team" id="equipo">
+        <div class="team-wrapper">
+            <div class="team-header">
+                <span class="intro-label">Nuestro Equipo</span>
+                <h2>Abogados Especializados</h2>
+            </div>
+            
+            <div class="team-grid">
+                <div class="member">
+                    <div class="member-photo">
+                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=600&q=80" alt="Dra. Andrea Ramos">
+                    </div>
+                    <div class="member-details">
+                        <h3>Dra. Andrea Ramos</h3>
+                        <p class="member-title">Socia Fundadora</p>
+                        <p class="member-bio">Especialista en Derecho Corporativo con más de 28 años de experiencia asesorando empresas nacionales e internacionales en operaciones complejas.</p>
+                    </div>
+                </div>
+
+                <div class="member">
+                    <div class="member-photo">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&q=80" alt="Dra. Carolina Soler">
+                    </div>
+                    <div class="member-details">
+                        <h3>Dra. Carolina Soler</h3>
+                        <p class="member-title">Socia - Derecho Civil</p>
+                        <p class="member-bio">Reconocida por su experiencia en litigios civiles y sucesiones, con enfoque en mediación y resolución alternativa de conflictos patrimoniales.</p>
+                    </div>
+                </div>
+
+                <div class="member">
+                    <div class="member-photo">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=80" alt="Dra. Isabel Vargas">
+                    </div>
+                    <div class="member-details">
+                        <h3>Dra. Isabel Vargas</h3>
+                        <p class="member-title">Socia - Derecho Laboral</p>
+                        <p class="member-bio">Experta en derecho laboral y relaciones individuales y colectivas de trabajo, con destacada trayectoria en defensa de derechos laborales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonios">
+        <div class="testimonials-wrapper">
+            <div class="testimonials-header">
+                <span class="intro-label">Testimonios</span>
+                <h2>Casos de Éxito</h2>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-box">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-quote">El Dr. Ramos nos acompañó en un proceso de reestructuración empresarial sumamente complejo. Su visión estratégica y conocimiento profundo del derecho societario fueron fundamentales para alcanzar nuestros objetivos.</p>
+                    <p class="testimonial-author">Daniel Montero</p>
+                    <p class="testimonial-company">CEO, Montero Inversiones</p>
+                </div>
+
+                <div class="testimonial-box">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-quote">La Dra. Soler manejó la sucesión de mi padre con una sensibilidad extraordinaria. Logró mediar entre todos los herederos y resolver el caso de manera justa y pacífica. Estoy muy agradecida.</p>
+                    <p class="testimonial-author">Luciana Vega</p>
+                    <p class="testimonial-company">Contadora</p>
+                </div>
+
+                <div class="testimonial-box">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-quote">La Dra. Vargas defendió mis derechos laborales con una dedicación impresionante. Ganó el caso y logró una indemnización justa que reconoció todos mis años de servicio. Su profesionalismo es excepcional.</p>
+                    <p class="testimonial-author">Pablo Ríos</p>
+                    <p class="testimonial-company">Ingeniero Civil</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contacto">
+        <div class="contact-layout">
+            <div class="contact-info">
+                <span class="intro-label">Contacto</span>
+                <h2>Conversemos sobre su Caso</h2>
+                <p class="contact-description">Estamos disponibles para escuchar su situación y brindarle el mejor asesoramiento legal. La primera consulta es completamente gratuita.</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-box">
+                        <div class="contact-icon-box">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Ubicación</h4>
+                            <p>Av. de Mayo 1370, Piso 7°<br>CABA, Buenos Aires (C1085ABN)</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-box">
+                        <div class="contact-icon-box">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Teléfono</h4>
+                            <p><a href="tel:+5411598123456">+54 11 5981-2345</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-box">
+                        <div class="contact-icon-box">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:contacto@ramossoler.com.ar">contacto@ramossoler.com.ar</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-box">
+                        <div class="contact-icon-box">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Horario</h4>
+                            <p>Lunes a Viernes: 9:00 - 18:30<br>Sábados: 10:00 - 13:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Formulario de Consulta</h3>
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="area">Área Legal</label>
+                            <select id="area" name="area" required>
+                                <option value="">Seleccione</option>
+                                <option value="corporativo">Derecho Corporativo</option>
+                                <option value="civil">Derecho Civil</option>
+                                <option value="laboral">Derecho Laboral</option>
+                                <option value="penal">Derecho Penal</option>
+                                <option value="otro">Otra Consulta</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" required></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit">Enviar Consulta</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3283.7839505229675!2d-58.38564368477007!3d-34.60879508045736!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccac5e9a09555%3A0x2da3c26e3eb9e33c!2sAv.%20de%20Mayo%201370%2C%20C1085ABN%20CABA!5e0!3m2!1ses!2sar!4v1629825456789!5m2!1ses!2sar" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>
+                    <div class="footer-logo">R&S</div>
+                    <span>Ramos & Soler</span>
+                </h3>
+                <p class="tagline">Estudio Jurídico Boutique</p>
+                <p>25 años de compromiso con la excelencia legal, ofreciendo soluciones estratégicas y personalizadas que generan resultados concretos para nuestros clientes.</p>
+                <div class="social-links">
+                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#equipo">Equipo</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Servicios</h4>
+                <ul>
+                    <li><a href="#servicios">Derecho Corporativo</a></li>
+                    <li><a href="#servicios">Derecho Civil</a></li>
+                    <li><a href="#servicios">Derecho Laboral</a></li>
+                    <li><a href="#servicios">Derecho Penal</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section footer-contact">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Av. de Mayo 1370, CABA</p>
+                <p><i class="fas fa-phone-alt"></i> <a href="tel:+5411598123456">+54 11 5981-2345</a></p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:contacto@ramossoler.com.ar">contacto@ramossoler.com.ar</a></p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Ramos & Soler - Estudio Jurídico. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/5491159812345?text=Hola,%20necesito%20consultar%20por%20un%20tema%20legal" class="whatsapp" id="whatsapp" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        const whatsapp = document.getElementById('whatsapp');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+                whatsapp.classList.add('visible');
+            } else {
+                navbar.classList.remove('scrolled');
+                whatsapp.classList.remove('visible');
+            }
+        });
+
+        // Mobile menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(contactForm);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            
+            console.log('Datos:', data);
+            
+            alert('¡Gracias por contactarnos! Responderemos a la brevedad.');
+            contactForm.reset();
+        });
+
+        // Animations
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.service-row, .member, .testimonial-box').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
